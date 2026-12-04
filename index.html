@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#041517" />
+  <title>VidaMar Acapulco | Súper &amp; Menú</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+          },
+          colors: {
+            abyss: '#041517',
+            lagoon: '#072225',
+            lagoonHover: '#0B2D31',
+            turquoise: '#2DD4BF',
+            aquaBright: '#5EEAD4',
+            sand: '#F5E6CA',
+            coral: '#FB7185',
+            emeraldSoft: '#10B981',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-abyss: #041517;
+      --bg-lagoon: #072225;
+      --accent-turq: #2DD4BF;
+      --accent-sand: #F5E6CA;
+      --border-glow: rgba(45, 212, 191, 0.22);
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      background-color: var(--bg-abyss);
+      color: #F0FDFA;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+      overscroll-behavior-y: contain;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+      min-height: 100dvh;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(45, 212, 191, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(245, 230, 202, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(13, 148, 136, 0.12) 0%, transparent 50%);
+    }
+    .glass-header {
+      background: rgba(4, 21, 23, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(45, 212, 191, 0.14);
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+    }
+    .glass-nav {
+      background: rgba(7, 34, 37, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 20px rgba(45, 212, 191, 0.12);
+    }
+    .bottom-nav-safe {
+      bottom: calc(0.9rem + env(safe-area-inset-bottom));
+    }
+    .kpi-card {
+      background: linear-gradient(155deg, rgba(10, 44, 48, 0.92) 0%, rgba(5, 26, 29, 0.96) 100%);
+      border: 1px solid rgba(45, 212, 191, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .item-card {
+      background: linear-gradient(145deg, rgba(9, 39, 43, 0.92) 0%, rgba(5, 25, 28, 0.97) 100%);
+      border: 1px solid rgba(45, 212, 191, 0.16);
+      border-left: 3.5px solid #2DD4BF;
+      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, opacity 0.2s ease;
+      touch-action: pan-y;
+      will-change: transform;
+    }
+    .item-card:active {
+      transform: scale(0.985);
+    }
+    .item-card.stage-hielera { border-left-color: #38BDF8; }
+    .item-card.stage-secos { border-left-color: #2DD4BF; }
+    .item-card.stage-acapulco { border-left-color: #F59E0B; }
+
+    .item-card.checked {
+      opacity: 0.46;
+      border-left-color: #10B981;
+      border-color: rgba(16, 185, 129, 0.2);
+      background: rgba(5, 24, 26, 0.65);
+    }
+    .item-card.checked .item-title {
+      text-decoration: line-through;
+      color: #94A3B8;
+    }
+    .turq-glow {
+      box-shadow: 0 0 26px -6px rgba(45, 212, 191, 0.32);
+    }
+    .shimmer-bar {
+      background: linear-gradient(90deg, #14B8A6 0%, #5EEAD4 50%, #F5E6CA 100%);
+      background-size: 200% 100%;
+      animation: shimmerFlow 2.6s linear infinite;
+    }
+    @keyframes shimmerFlow {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    @keyframes slideDownToast {
+      0% { transform: translate(-50%, -18px); opacity: 0; }
+      100% { transform: translate(-50%, 0); opacity: 1; }
+    }
+    .toast-enter {
+      animation: slideDownToast 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Offline / Instant CSS Fallback */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+  </style>
+</head>
+<body class="selection:bg-turquoise selection:text-abyss">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none w-[92%] max-w-md flex flex-col items-center gap-2"></div>
+
+  <!-- STICKY IPHONE HEADER -->
+  <header class="glass-header sticky top-0 z-40 px-4 pb-3">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-turquoise animate-pulse"></span>
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-aquaBright">6–10 Dic • 5 Adultos</span>
+        </div>
+        <h1 class="text-xl font-extrabold tracking-tight text-white leading-tight mt-0.5">
+          VidaMar <span class="text-turquoise">Acapulco</span>
+        </h1>
+      </div>
+
+      <!-- ACTION PILLS (WHATSAPP + MODO PASILLO) -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleCompactMode()" id="compactModeBtn" class="h-9 px-3 rounded-full text-[11px] font-bold bg-lagoon text-aquaBright border border-turquoise/25 active:scale-95 transition flex items-center gap-1">
+          <span>⚡</span>
+          <span id="compactModeText">Pasillo</span>
+        </button>
+        <button onclick="sharePendingWhatsApp()" title="Enviar faltantes por WhatsApp" class="h-9 px-3 rounded-full text-[11px] font-extrabold bg-turquoise text-abyss active:scale-95 transition flex items-center gap-1 shadow-lg shadow-turquoise/20">
+          <span>📲</span>
+          <span>Faltantes</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER (IPHONE OPTIMIZED MAX-W-LG) -->
+  <main class="max-w-lg mx-auto px-3.5 pt-3.5 space-y-4">
+
+    <!-- ==================== VIEW 1: SÚPER (PANTALLA PRINCIPAL) ==================== -->
+    <section id="view-compras" class="space-y-4">
+
+      <!-- COMPACT KPI BENTO STRIP (2x2 ON IPHONE) -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="kpi-card rounded-2xl p-3">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-teal-300/70">Progreso Súper</div>
+          <div class="flex items-baseline justify-between mt-1">
+            <span id="kpiPercent" class="text-2xl font-extrabold text-white tabular-nums">0%</span>
+            <span id="kpiFraction" class="text-xs font-bold text-turquoise tabular-nums">0/31</span>
+          </div>
+          <div class="w-full h-1.5 bg-abyss rounded-full overflow-hidden mt-2 border border-white/5">
+            <div id="progressBar" class="h-full shimmer-bar transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="kpi-card rounded-2xl p-3 flex flex-col justify-between">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-teal-300/70">Por Etapa</div>
+          <div class="grid grid-cols-3 gap-1 text-center mt-1.5">
+            <div class="bg-abyss/70 rounded-lg py-1 px-1 border border-sky-400/15">
+              <div id="kpiHielera" class="text-xs font-extrabold text-sky-300 tabular-nums">0/10</div>
+              <div class="text-[9px] text-teal-200/60 font-semibold">Hielera</div>
+            </div>
+            <div class="bg-abyss/70 rounded-lg py-1 px-1 border border-turquoise/15">
+              <div id="kpiSecos" class="text-xs font-extrabold text-aquaBright tabular-nums">0/18</div>
+              <div class="text-[9px] text-teal-200/60 font-semibold">Cajuela</div>
+            </div>
+            <div class="bg-abyss/70 rounded-lg py-1 px-1 border border-amber-400/15">
+              <div id="kpiAllá" class="text-xs font-extrabold text-amber-300 tabular-nums">0/3</div>
+              <div class="text-[9px] text-teal-200/60 font-semibold">Allá</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLLAPSIBLE MENU DRAWER TOPIC (COMPACTO ARRIBA) -->
+      <div class="kpi-card rounded-2xl overflow-hidden border-turquoise/25">
+        <div onclick="toggleIndexMenuDrawer()" class="cursor-pointer px-3.5 py-2.5 flex items-center justify-between gap-2 active:bg-lagoonHover transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 h-7 rounded-xl bg-turquoise/15 border border-turquoise/30 flex items-center justify-center text-sm shrink-0">🌴</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-extrabold text-white truncate">Menú Playero (Dom 6 – Jue 10)</span>
+              </div>
+              <p class="text-[10px] text-teal-200/70 truncate">Toca para desplegar comidas por día</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="event.stopPropagation(); switchTab('menu')" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-abyss text-aquaBright border border-turquoise/30">
+              Tabla ↗
+            </button>
+            <svg id="indexMenuChevron" class="w-4 h-4 text-turquoise transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </div>
+
+        <div id="indexMenuDrawerBody" class="hidden px-3.5 pb-3.5 pt-2 border-t border-turquoise/15 space-y-2.5 bg-abyss/50">
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="indexDayPills"></div>
+          <div id="indexDayPreview" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- SEARCH & SEGMENTED STAGE FILTER BAR -->
+      <div class="kpi-card rounded-2xl p-3 space-y-2.5">
+        <div class="relative">
+          <input
+            type="text"
+            id="searchInput"
+            oninput="handleSearchInput()"
+            placeholder="Buscar camarón, takis, queso, receta..."
+            class="w-full bg-abyss border border-turquoise/20 rounded-xl pl-9 pr-9 py-2.5 text-sm text-white placeholder-teal-200/40 focus:outline-none focus:border-turquoise transition"
+          />
+          <svg class="w-4 h-4 text-turquoise/60 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-2 w-6 h-6 rounded-full bg-lagoon text-aquaBright text-xs flex items-center justify-center">
+            ✕
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button onclick="setStageFilter('all')" id="filter-all" class="stage-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-turquoise text-abyss shrink-0 transition">
+            Todo (<span id="count-all">31</span>)
+          </button>
+          <button onclick="setStageFilter('pending')" id="filter-pending" class="stage-btn px-3 py-1.5 rounded-full text-xs font-bold bg-abyss text-teal-100 border border-turquoise/20 shrink-0 transition">
+            ⏳ Faltan (<span id="count-pending">31</span>)
+          </button>
+          <button onclick="setStageFilter('hielera')" id="filter-hielera" class="stage-btn px-3 py-1.5 rounded-full text-xs font-bold bg-abyss text-sky-300 border border-sky-400/20 shrink-0 transition">
+            ❄️ Hielera
+          </button>
+          <button onclick="setStageFilter('secos')" id="filter-secos" class="stage-btn px-3 py-1.5 rounded-full text-xs font-bold bg-abyss text-aquaBright border border-turquoise/20 shrink-0 transition">
+            🚗 Cajuela
+          </button>
+          <button onclick="setStageFilter('acapulco')" id="filter-acapulco" class="stage-btn px-3 py-1.5 rounded-full text-xs font-bold bg-abyss text-amber-300 border border-amber-400/20 shrink-0 transition">
+            🌴 Allá (3m)
+          </button>
+        </div>
+      </div>
+
+      <!-- DYNAMIC SHOPPING LIST -->
+      <div id="shoppingContainer" class="space-y-5"></div>
+
+      <!-- RESET LINK -->
+      <div class="pt-2 pb-4 flex justify-center">
+        <button onclick="resetAllChecks()" class="text-xs text-teal-300/50 hover:text-coral underline underline-offset-4 transition">
+          Reiniciar todas las palomitas
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MENÚ 5 DÍAS ==================== -->
+    <section id="view-menu" class="hidden space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-extrabold text-white">Itinerario 5 Días</h2>
+          <p class="text-xs text-teal-200/70">Desliza la tabla o elige un día abajo</p>
+        </div>
+        <button onclick="switchTab('compras')" class="text-xs font-bold px-3 py-1.5 rounded-full bg-lagoon text-aquaBright border border-turquoise/25">
+          ← Súper
+        </button>
+      </div>
+
+      <!-- Horizontal Table -->
+      <div class="kpi-card rounded-2xl overflow-hidden border border-turquoise/25">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[660px]">
+            <thead>
+              <tr class="bg-abyss/90 border-b border-turquoise/20 text-[10px] uppercase tracking-wider text-turquoise">
+                <th class="p-3 font-extrabold">Día</th>
+                <th class="p-3 font-extrabold">Desayuno</th>
+                <th class="p-3 font-extrabold">Comida</th>
+                <th class="p-3 font-extrabold">Alberca / Tarde</th>
+                <th class="p-3 font-extrabold">Cena</th>
+                <th class="p-3 font-extrabold">Peli / Postre</th>
+              </tr>
+            </thead>
+            <tbody id="fullMenuTableBody" class="divide-y divide-turquoise/10 text-xs text-teal-50"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="dayPills"></div>
+      <div id="menuContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: RECETAS, BARRA & TIMERS ==================== -->
+    <section id="view-recetas" class="hidden space-y-4">
+      <div>
+        <h2 class="text-xl font-extrabold text-white">Recetas, Barra &amp; Timers</h2>
+        <p class="text-xs text-teal-200/70">Medidas exactas + verificación de insumos comprados</p>
+      </div>
+
+      <!-- CALCULADORA DE BARRA CUBANA -->
+      <div class="kpi-card rounded-2xl p-4 space-y-3 border-turquoise/30 turq-glow">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-turquoise">Alberca • Vaso 16 oz</span>
+            <h3 class="text-base font-extrabold text-white">Calculadora de Cubanas</h3>
+          </div>
+          <div class="flex items-center gap-1.5 bg-abyss border border-turquoise/25 rounded-xl p-1">
+            <button onclick="changeDrinkCount(-1)" class="w-8 h-8 rounded-lg bg-lagoon text-turquoise font-extrabold active:scale-95 transition">−</button>
+            <span id="drinkCountDisplay" class="px-2 text-xs font-extrabold text-white tabular-nums">5 vasos</span>
+            <button onclick="changeDrinkCount(1)" class="w-8 h-8 rounded-lg bg-lagoon text-turquoise font-extrabold active:scale-95 transition">+</button>
+          </div>
+        </div>
+        <div id="drinkCalcResult" class="grid grid-cols-4 gap-1.5 text-center"></div>
+      </div>
+
+      <!-- STICKY ACTIVE TIMER -->
+      <div id="activeTimerBanner" class="hidden sticky top-16 z-30 bg-lagoon/95 backdrop-blur-xl border border-turquoise rounded-2xl p-3 flex items-center justify-between shadow-2xl turq-glow">
+        <div class="flex items-center gap-2.5">
+          <span class="text-lg animate-bounce">⏱️</span>
+          <div>
+            <div id="timerLabel" class="text-[10px] font-extrabold text-aquaBright uppercase tracking-wider">Temporizador</div>
+            <div id="timerClock" class="text-lg font-extrabold text-white tabular-nums leading-none">15:00</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="togglePauseTimer()" id="timerPauseBtn" class="px-3 py-1.5 rounded-xl bg-turquoise text-abyss text-xs font-extrabold">Pausar</button>
+          <button onclick="stopTimer()" class="px-2.5 py-1.5 rounded-xl bg-abyss text-teal-200 text-xs font-bold border border-turquoise/20">✕</button>
+        </div>
+      </div>
+
+      <div id="recipesContainer" class="space-y-3.5"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: REGLAS & CHECK-OUT ==================== -->
+    <section id="view-reglas" class="hidden space-y-4">
+      <div>
+        <h2 class="text-xl font-extrabold text-white">Logística &amp; Reglas VidaMar</h2>
+        <p class="text-xs text-teal-200/70">Protocolo de hielera y check-out sin multas</p>
+      </div>
+
+      <div class="kpi-card rounded-2xl p-4 space-y-2.5 border-sky-400/25">
+        <div class="flex items-center gap-2 text-sky-300 font-extrabold text-xs uppercase tracking-wider">
+          <span>❄️</span>
+          <span>Acomodo Hielera en el Jetta</span>
+        </div>
+        <ul class="text-xs text-teal-50/90 space-y-2 leading-relaxed">
+          <li><strong class="text-white">Sábado noche:</strong> Congelar los 3.5 kg camarón crudo, 500 g pacotilla y 1.2 kg carne molida. Enfriar hielera vacía.</li>
+          <li><strong class="text-white">Domingo 7:30 a.m.:</strong> 1 bolsa hielo abajo + mariscos/carne congelados + quesos/embutidos + cilantro/jitomate arriba + 2da bolsa hielo encima.</li>
+          <li><strong class="text-white">Carretera:</strong> No abrir hielera hasta las 3:00 p.m. Tortas y botellas de agua van en cabina.</li>
+        </ul>
+      </div>
+
+      <div class="kpi-card rounded-2xl p-4 space-y-3">
+        <h3 class="text-xs font-extrabold text-turquoise uppercase tracking-wider flex items-center gap-1.5">
+          <span>🛡️</span> Checklist Anti-Multas &amp; Salida (Jue 10:30 a.m.)
+        </h3>
+        <div id="rulesContainer" class="space-y-2"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING IPHONE CAPSULE TAB BAR -->
+  <nav class="fixed bottom-nav-safe inset-x-3 z-50 flex justify-center pointer-events-none">
+    <div class="glass-nav pointer-events-auto rounded-full p-1.5 flex items-center gap-1">
+      <button onclick="switchTab('compras')" id="nav-compras" class="nav-btn flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold bg-turquoise text-abyss transition">
+        <span>🛒</span>
+        <span>Súper</span>
+      </button>
+      <button onclick="switchTab('menu')" id="nav-menu" class="nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold text-teal-100/80 hover:text-white transition">
+        <span>🌴</span>
+        <span>Menú</span>
+      </button>
+      <button onclick="switchTab('recetas')" id="nav-recetas" class="nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold text-teal-100/80 hover:text-white transition">
+        <span>🍤</span>
+        <span>Recetas</span>
+      </button>
+      <button onclick="switchTab('reglas')" id="nav-reglas" class="nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold text-teal-100/80 hover:text-white transition">
+        <span>📋</span>
+        <span>Depa</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // ==================== DATA STORE ====================
+    const SHOPPING_ITEMS = [
+      // ETAPA 1: HIELERA CDMX
+      {
+        id: 'h1',
+        stage: 'hielera',
+        category: 'Mariscos & Carnes (Congelar Sábado)',
+        name: '3.5 kg de camarón crudo limpio (sin cabeza/cáscara)',
+        note: '2,500 g aguachile lunes + 500 g pasta miércoles + 500 g tacos gobernador',
+        recipes: ['Aguachile Verde', 'Tacos Gobernador', 'Pasta con Camarones']
+      },
+      {
+        id: 'h2',
+        stage: 'hielera',
+        category: 'Mariscos & Carnes (Congelar Sábado)',
+        name: '500 g de camarón cocido pacotilla',
+        note: 'Rinde ~10–12 tostadas rápidas el domingo llegando (~100 g por persona)',
+        recipes: ['Tostadas de Camarón Express']
+      },
+      {
+        id: 'h3',
+        stage: 'hielera',
+        category: 'Mariscos & Carnes (Congelar Sábado)',
+        name: '1.2 kg de carne molida (res o 80/20)',
+        note: 'Salen 10–12 tortitas de 100–120 g (2 por persona para hamburguesas dobles)',
+        recipes: ['Hamburguesas Dobles']
+      },
+      {
+        id: 'h4',
+        stage: 'hielera',
+        category: 'Embutidos, Lácteos & Hierbas',
+        name: '1.5 kg de salchicha (3 paq de 500 g / 24–30 pzs)',
+        note: '20–24 pzs para 2 rondas de hot dogs el martes + 6 pzs para huevos del miércoles',
+        recipes: ['Hot Dogs con Tocino', 'Huevos con Salchicha']
+      },
+      {
+        id: 'h5',
+        stage: 'hielera',
+        category: 'Embutidos, Lácteos & Hierbas',
+        name: '750 g – 1 kg de tocino ahumado (2 paq de 375–500 g)',
+        note: '~30–36 tiras: 24 tiras para envolver salchichas + 10 tiras para hamburguesas',
+        recipes: ['Hot Dogs con Tocino', 'Hamburguesas Dobles']
+      },
+      {
+        id: 'h6',
+        stage: 'hielera',
+        category: 'Embutidos, Lácteos & Hierbas',
+        name: '1 kg de jamón de pierna/pavo (paquete familiar ~40 rebanadas)',
+        note: '15 reb tortas camino + 15 reb huevos con jamón + 10 reb sincronizadas',
+        recipes: ['Tortas Carretera', 'Huevos con Jamón', 'Sincronizadas']
+      },
+      {
+        id: 'h7',
+        stage: 'hielera',
+        category: 'Embutidos, Lácteos & Hierbas',
+        name: '800 g – 1 kg de queso manchego o Oaxaca (2 paq de 400–500 g)',
+        note: 'Exclusivo para tacos gobernador, sincronizadas y tortas de carretera',
+        recipes: ['Tacos Gobernador', 'Sincronizadas', 'Tortas Carretera']
+      },
+      {
+        id: 'h8',
+        stage: 'hielera',
+        category: 'Embutidos, Lácteos & Hierbas',
+        name: '2 paquetes económicos de queso amarillo (32–40 rebanadas total)',
+        note: '20 rebanadas para las hamburguesas dobles (2 por carne) + 10–15 para tortas',
+        recipes: ['Hamburguesas Dobles', 'Tortas Carretera']
+      },
+      {
+        id: 'h9',
+        stage: 'hielera',
+        category: 'Embutidos, Lácteos & Hierbas',
+        name: '450 ml de crema ácida (1 bote) + 180 g mantequilla (2 barras de 90 g)',
+        note: '450 ml crema para pasta; 90 g mantequilla hot cakes + 90 g pasta/gobernador',
+        recipes: ['Pasta con Camarones', 'Tacos Gobernador', 'Hot Cakes']
+      },
+      {
+        id: 'h10',
+        stage: 'hielera',
+        category: 'Embutidos, Lácteos & Hierbas',
+        name: '100 g cilantro (1 manojo) + 4 chiles serranos (40 g) + 600 g jitomate (6 pzs)',
+        note: 'En bolsa Ziploc arriba de hielera (jitomate para hot dogs, burgers y gobernador)',
+        recipes: ['Aguachile Verde', 'Hot Dogs con Tocino', 'Hamburguesas Dobles', 'Tacos Gobernador']
+      },
+
+      // ETAPA 2: FUERA DE HIELERA EN JETTA (CDMX)
+      {
+        id: 's1',
+        stage: 'secos',
+        category: 'Huevos, Fruta & Verdura Resistente',
+        name: '1 tapa de 30 huevos (~1,800 g total / 60 g c/u) en cartón',
+        note: '26 huevos para desayunos (3–4 pzs/persona) + 4 huevos para masa de hot cakes',
+        recipes: ['Huevos con Jamón', 'Huevos con Salchicha', 'Hot Cakes']
+      },
+      {
+        id: 's2',
+        stage: 'secos',
+        category: 'Huevos, Fruta & Verdura Resistente',
+        name: '40 limones (~1.5 kg) + 3 pepinos (~900 g / 300 g c/u) + 2 jícamas (~1.2 kg)',
+        note: '25 limones aguachile + 15 limones cubanas/botana; 1 pepino aguachile + 2 botana',
+        recipes: ['Aguachile Verde', 'Barra Cubanas & Clamatos', 'Botana Fresca Alberca']
+      },
+      {
+        id: 's3',
+        stage: 'secos',
+        category: 'Huevos, Fruta & Verdura Resistente',
+        name: '5 aguacates (~1 kg / 200 g c/u) + 2 cebollas moradas (400 g) + 2 blancas (400 g)',
+        note: '2 aguacates aguachile + 2 guacamole + 1 tortas/tostadas',
+        recipes: ['Aguachile Verde', 'Guacamole con Totopos', 'Hot Dogs con Tocino', 'Tacos Gobernador']
+      },
+      {
+        id: 's4',
+        stage: 'secos',
+        category: 'Huevos, Fruta & Verdura Resistente',
+        name: '1 papaya (1.5 kg) + 1 domo piña pelada (800 g) + 1.5 kg plátano (9 pzs) + 1 domo fresas (450 g)',
+        note: 'Rinde platos grandes de fruta 4 mañanas + topping de helado',
+        recipes: ['Desayunos con Fruta', 'Helado con Fruta']
+      },
+      {
+        id: 's5',
+        stage: 'secos',
+        category: 'Desayunos & Panadería Empacada',
+        name: '48–60 tortillas de harina (4–5 paq de 12 pzs / ~300 g por paq)',
+        note: 'Siempre harina: 15 sincronizadas + 15 tacos gobernador + 20 desayunos',
+        recipes: ['Sincronizadas', 'Tacos Gobernador', 'Huevos con Jamón', 'Huevos con Salchicha']
+      },
+      {
+        id: 's6',
+        stage: 'secos',
+        category: 'Desayunos & Panadería Empacada',
+        name: '2 bolsas familiares cereal (600–750 g c/u) + 4 cajas leche Tetra Pak de 1 L',
+        note: '2.5 L cereal + 600 ml hot cakes + 900 ml malteadas y café',
+        recipes: ['Cereal y Café', 'Hot Cakes', 'Malteadas']
+      },
+      {
+        id: 's7',
+        stage: 'secos',
+        category: 'Desayunos & Panadería Empacada',
+        name: '1 bolsa harina hot cakes (800 g–1 kg) + 1 bote miel/cajeta (350 g) + 1 frasco café (100 g)',
+        note: 'Rinde ~22 hot cakes (4–5 por persona el martes) + ~25 tazas de café',
+        recipes: ['Hot Cakes', 'Cereal y Café']
+      },
+      {
+        id: 's8',
+        stage: 'secos',
+        category: 'Desayunos & Panadería Empacada',
+        name: '3 paq bollos hot dog (8 pzs / 340 g c/u) + 2 paq pan burger (6 pzs / 300 g c/u) + 1 pan caja (680 g)',
+        note: '24 bollos hot dog + 12 panes burger + 22 rebanadas pan caja (10 tortas camino)',
+        recipes: ['Hot Dogs con Tocino', 'Hamburguesas Dobles', 'Tortas Carretera']
+      },
+      {
+        id: 's9',
+        stage: 'secos',
+        category: 'Abarrotes & Condimentos',
+        name: '4 paq espagueti de 200 g (800 g total) + 3 bolsas frijoles refritos de 430 g (1.29 kg)',
+        note: '800 g pasta alcanza platos llenos para 5; 3 bolsas frijoles para tortas y desayunos',
+        recipes: ['Pasta con Camarones', 'Huevos con Jamón', 'Tortas Carretera']
+      },
+      {
+        id: 's10',
+        stage: 'secos',
+        category: 'Abarrotes & Condimentos',
+        name: '2 paq tostadas (25 pzs / 250 g c/u) + 1 bolsa grande totopos (450 g)',
+        note: '30 tostadas aguachile lunes + 15 tostadas camarón cocido domingo',
+        recipes: ['Aguachile Verde', 'Tostadas de Camarón Express', 'Guacamole con Totopos']
+      },
+      {
+        id: 's11',
+        stage: 'secos',
+        category: 'Abarrotes & Condimentos',
+        name: '1 bot aceite vegetal (900 ml–1 L) + 1 bolsa sal (250 g) + pimienta (50 g) + ajo polvo (60 g)',
+        note: 'Para freír huevos, salchichas con tocino, burgers y sazonar pasta/camarón',
+        recipes: ['Pasta con Camarones', 'Hamburguesas Dobles', 'Hot Dogs con Tocino', 'Huevos con Jamón']
+      },
+      {
+        id: 's12',
+        stage: 'secos',
+        category: 'Abarrotes & Condimentos',
+        name: '1 frasco mayonesa (390 g) + 1 cátsup (500 g) + 1 mostaza (220 g) + 1 lata jalapeños (380 g)',
+        note: 'Rinde exacto para 24 hot dogs, 10 hamburguesas y 10 tortas',
+        recipes: ['Hot Dogs con Tocino', 'Hamburguesas Dobles', 'Tortas Carretera']
+      },
+      {
+        id: 's13',
+        stage: 'secos',
+        category: 'Noches de Película & Botanas (Hasta arriba)',
+        name: '2 cajas multipack palomitas (3–4 bolsas de 85 g por caja = 6–8 bolsas)',
+        note: '1.5–2 bolsas cada noche de película (domingo a miércoles)',
+        recipes: ['Noche de Película']
+      },
+      {
+        id: 's14',
+        stage: 'secos',
+        category: 'Noches de Película & Botanas (Hasta arriba)',
+        name: '5 bolsas grandes frituras (240–280 g c/u): 1 Doritos, 1 Takis, 1 Flamin\' Hot y 2 Paketaxo Azul',
+        note: '~1,300 g total de frituras para tardes de alberca y noches de peli',
+        recipes: ['Botana Alberca & Peli']
+      },
+      {
+        id: 's15',
+        stage: 'secos',
+        category: 'Noches de Película & Botanas (Hasta arriba)',
+        name: '2 bolsas cacahuates (400 g c/u) + 1 bolsa gomitas enchiladas (300 g) + 2 tubos galletas (150 g c/u)',
+        note: '800 g cacahuates japoneses/enchilados; 300 g galletas Oreo/Emperador para helado',
+        recipes: ['Botana Alberca & Peli', 'Helado con Fruta']
+      },
+      {
+        id: 's16',
+        stage: 'secos',
+        category: 'Barra Cubanas, Agua & Desechables (Cero Vidrio)',
+        name: '2 bot Clamato/Kermato (1.89 L c/u) + 1 Maggi (350 ml) + 1 Inglesa (350 ml) + 1 Botanera (1 L)',
+        note: 'Rinde para preparar ~25–30 vasos de cubana o clamato en la alberca',
+        recipes: ['Barra Cubanas & Clamatos']
+      },
+      {
+        id: 's17',
+        stage: 'secos',
+        category: 'Barra Cubanas, Agua & Desechables (Cero Vidrio)',
+        name: '1 bot chamoy líquido (350 ml) + 1 bote Tajín/Miguelito (250 g) + 2 paq 25 vasos plástico 16 oz (473 ml)',
+        note: '50 vasos grandes desechables obligatorios (cero vidrio en alberca)',
+        recipes: ['Barra Cubanas & Clamatos', 'Botana Fresca Alberca']
+      },
+      {
+        id: 's18',
+        stage: 'secos',
+        category: 'Barra Cubanas, Agua & Desechables (Cero Vidrio)',
+        name: '2 paq de 12 botellas agua de 600 ml (24 pzs) + 2 paq 25 platos desechables + 1 paq 200 servilletas',
+        note: '14.4 L en botellas individuales para carretera y camastros de alberca',
+        recipes: ['Carretera & Alberca']
+      },
+
+      // ETAPA 3: PARADA 3 MIN ACAPULCO
+      {
+        id: 'a1',
+        stage: 'acapulco',
+        category: 'Parada Relámpago 3 min (Chedraui / OXXO Allá)',
+        name: '1.89–2 L de helado (1 bote grande) + 1 caja de 12 conos',
+        note: 'Rinde ~15–18 bolas de helado (3–4 rondas de postre para los 5)',
+        recipes: ['Helado con Fruta', 'Malteadas']
+      },
+      {
+        id: 'a2',
+        stage: 'acapulco',
+        category: 'Parada Relámpago 3 min (Chedraui / OXXO Allá)',
+        name: '10–15 kg de hielo limpio (2–3 bolsas de 5 kg)',
+        note: 'Hielo fresco para vasos de cubanas/clamatos y enfriar latas arriba',
+        recipes: ['Barra Cubanas & Clamatos']
+      },
+      {
+        id: 'a3',
+        stage: 'acapulco',
+        category: 'Parada Relámpago 3 min (Chedraui / OXXO Allá)',
+        name: '20 L de agua purificada (1 garrafón)',
+        note: 'Para hervir los 800 g de espagueti, preparar café y tomar en el depa',
+        recipes: ['Pasta con Camarones', 'Cereal y Café']
+      }
+    ];
+
+    const MENU_DAYS = [
+      {
+        id: 'dom',
+        label: 'Dom 6',
+        title: 'Domingo 6 • Llegada & Alberca',
+        subtitle: 'Tortas en carretera + cero estrés en cocina',
+        meals: [
+          { time: 'Desayuno (Carretera)', name: 'Tortas bien reportadas hechas en casa', desc: 'Pan de caja, jamón, queso manchego/amarillo, frijoles, aguacate, mayonesa y jalapeños.', recipeRef: 'Tortas Carretera' },
+          { time: '2:30 p.m. • Logística', name: 'Parada 3 min Acapulco + Check-in 3:00 p.m.', desc: 'Agarrar helado, hielo limpio y garrafón. Meter las 72 chelas al refri y contar toallas.', recipeRef: null },
+          { time: 'Tarde (Alberca)', name: 'Primeras Cubanas/Clamatos + Botana', desc: 'Vasos de plástico 16 oz + Doritos Nacho, Takis, Paketaxo Azul y cacahuates.', recipeRef: 'Barra Cubanas & Clamatos' },
+          { time: 'Cena', name: 'Sincronizadas + Camarón cocido con tostadas', desc: 'Tortillas de harina con jamón/queso y camarón pacotilla con limón y aguacate.', recipeRef: 'Sincronizadas' },
+          { time: 'Noche Peli / Postre', name: 'Palomitas + Helado en vasos o conos', desc: 'Estrenar sala y TV tranquilos tras el manejo.', recipeRef: 'Noche de Película' }
+        ]
+      },
+      {
+        id: 'lun',
+        label: 'Lun 7',
+        title: 'Lunes 7 • Día Estrella de Aguachile',
+        subtitle: 'Mariscos protagonistas en alberca + hamburguesas dobles',
+        meals: [
+          { time: 'Desayuno', name: 'Huevos revueltos con jamón + cereal y fruta', desc: '3–4 huevos por persona con frijoles, tortillas de harina, papaya, piña, plátano y fresa.', recipeRef: 'Huevos con Jamón' },
+          { time: 'Comida (Prota)', name: 'Aguachile verde de camarón (2.5 kg)', desc: 'Camarón curtido en limón con pepino, cebolla morada, cilantro, serrano, aguacate y tostadas.', recipeRef: 'Aguachile Verde' },
+          { time: 'Tarde (Alberca)', name: 'Barra Cubanas + Cacahuates, pepino y jícama', desc: 'Con limón y Tajín + Flamin\' Hot y Doritos.', recipeRef: 'Barra Cubanas & Clamatos' },
+          { time: 'Cena', name: 'Hamburguesas dobles a la plancha', desc: 'Carne jugosa en sartén, tocino crujiente, doble queso amarillo clásico y papas.', recipeRef: 'Hamburguesas Dobles' },
+          { time: 'Noche Peli / Postre', name: 'Palomitas + Malteada o bola de helado con galletas', desc: 'Licuar helado con leche o servir con Oreo/Emperador.', recipeRef: 'Malteadas' }
+        ]
+      },
+      {
+        id: 'mar',
+        label: 'Mar 8',
+        title: 'Martes 8 • Hot Cakes & Festín de Hot Dogs',
+        subtitle: 'Doble ronda de hot dogs gigantes con tocino',
+        meals: [
+          { time: 'Desayuno', name: 'Hot cakes + huevos con jamón y fruta', desc: 'Hot cakes con mantequilla, miel/cajeta + huevos al lado y fruta fresca.', recipeRef: 'Hot Cakes' },
+          { time: 'Comida (Ronda 1)', name: 'Hot dogs gigantes con tocino', desc: 'Salchicha envuelta en tocino dorado, jitomate, cebolla, jalapeños, cátsup, mayonesa y mostaza.', recipeRef: 'Hot Dogs con Tocino' },
+          { time: 'Tarde (Alberca)', name: 'Totopos con guacamole + Paketaxo Azul y Takis', desc: 'Bañados con salsa Botanera y limón + chelas heladas.', recipeRef: 'Guacamole con Totopos' },
+          { time: 'Cena (Ronda 2)', name: 'Más hot dogs con tocino / Sincronizadas', desc: 'Segunda ronda de hot dogs o sincronizadas con salchicha y queso derretido.', recipeRef: 'Hot Dogs con Tocino' },
+          { time: 'Noche Peli / Postre', name: 'Palomitas + Helado con fruta picada', desc: 'Fresa, plátano y piña sobre el helado.', recipeRef: 'Helado con Fruta' }
+        ]
+      },
+      {
+        id: 'mie',
+        label: 'Mié 9',
+        title: 'Miércoles 9 • Pasta con Camarones & Tacos Gobernador',
+        subtitle: 'Cierre marisquero y vaciado inteligente de refri',
+        meals: [
+          { time: 'Desayuno', name: 'Huevos revueltos con salchicha o jamón', desc: 'Con frijoles, tortillas de harina, cereal y fruta fresca.', recipeRef: 'Huevos con Salchicha' },
+          { time: 'Comida', name: 'Pasta cremosa al ajo y mantequilla con camarones', desc: 'Espagueti bañado en salsa cremosa de ajo, mantequilla y camarón salteado.', recipeRef: 'Pasta con Camarones' },
+          { time: 'Tarde (Alberca)', name: 'Última tanda de cubanas + gomitas y botanas', desc: 'Acabarse cacahuates, frituras restantes y tirar basura orgánica.', recipeRef: 'Barra Cubanas & Clamatos' },
+          { time: 'Cena', name: 'Tacos gobernador / quesadillas de camarón', desc: 'Camarón salteado con jitomate, cebolla y queso manchego derretido en tortilla de harina.', recipeRef: 'Tacos Gobernador' },
+          { time: 'Noche Peli / Postre', name: 'Palomitas + Última ronda de helado', desc: 'Dejar maletas casi listas para el jueves.', recipeRef: 'Noche de Película' }
+        ]
+      },
+      {
+        id: 'jue',
+        label: 'Jue 10',
+        title: 'Jueves 10 • Salida Limpia & Regreso',
+        subtitle: 'Desayuno rápido sin ensuciar sartenes antes de las 10:30 a.m.',
+        meals: [
+          { time: '8:30 a.m. • Desayuno', name: 'Huevos revueltos rápidos + cereal, fruta y café', desc: 'Un solo sartén rápido, sin dejar trastes sucios.', recipeRef: 'Cereal y Café' },
+          { time: '9:30 a.m. • Check-out', name: 'Revisión de toallas beige, controles y jacuzzi', desc: 'Entregar depa a tiempo y salir rumbo a CDMX con luz de día.', recipeRef: null }
+        ]
+      }
+    ];
+
+    const RECIPES = [
+      {
+        id: 'r1',
+        name: 'Barra Cubanas & Clamatos',
+        badge: 'Drinks Alberca • Vasos 473 ml',
+        ingredients: ['3.78 L Clamato/Kermato', '350 ml Jugo Maggi + 350 ml Inglesa', '1 L Salsa Botanera/Valentina', '350 ml Chamoy + 250 g Tajín', '15–20 limones + Hielo + Vasos 16 oz'],
+        steps: [
+          'En una botella de plástico vacía de 1 L mezcla 200 ml de jugo Maggi, 200 ml de salsa inglesa y 250 ml de Botanera (cero vidrio en alberca).',
+          'Escarcha el vaso de plástico de 16 oz (473 ml) con chamoy líquido y Tajín/Miguelito.',
+          'Pon 5–6 cubos de hielo, jugo de 1.5–2 limones (~35 ml) y 2.5 cucharadas (~35 ml) de tu mezcla negra.',
+          'Para Cubana: rellena con 355 ml de cerveza fría. Para Clamato: añade 120 ml de Clamato frío antes de vaciar la lata.'
+        ]
+      },
+      {
+        id: 'r2',
+        name: 'Aguachile Verde',
+        badge: 'Lunes Comida • 2,500 g Camarón (500 g/persona)',
+        ingredients: ['2,500 g camarón crudo limpio', '25–30 limones (~350 ml jugo)', '1 pepino (300 g)', '2 cebollas moradas (400 g)', '80 g cilantro + 3 chiles serranos', '2 aguacates (400 g) + 30 tostadas'],
+        steps: [
+          'Abre los 2,500 g de camarones limpios en corte mariposa y acomódalos en un refractario grande con 1 cda de sal y 1 cdita de pimienta.',
+          'Licúa 350 ml de jugo de limón (25–30 limones) con 80 g de cilantro, 3 chiles serranos, 150 g de pepino pelado y 1 cdita de sal.',
+          'Baña los camarones con la salsa verde y deja curtir en el refri 15 minutos exactos hasta que se pongan rosados/opacos.',
+          'Sirve encima 150 g de pepino en medias lunas, 400 g de cebolla morada fileteada y 2 aguacates rebanados; acompaña con 30 tostadas.'
+        ]
+      },
+      {
+        id: 'r3',
+        name: 'Hot Dogs con Tocino',
+        badge: 'Martes 2 Rondas • 24 Piezas (4–5/persona)',
+        ingredients: ['1,200 g salchichas (24 pzs de 50 g)', '600 g tocino (24 tiras de 25 g)', '24 bollos hot dog (3 paq 8 pzs)', '300 g jitomate + 200 g cebolla blanca', '240 g mayonesa + cátsup + mostaza + jalapeños'],
+        steps: [
+          'Enrolla 1 tira de tocino (~25 g) en espiral alrededor de cada una de las 24 salchichas.',
+          'Dóralas en sartén grande a fuego medio-bajo por 6 minutos girándolas hasta que el tocino quede crujiente.',
+          'Calienta los 24 bollos en el mismo sartén 20 segundos por lado para que absorban el sabor.',
+          'Arma cada hot dog con 1 cda mayonesa, salchicha con tocino, jitomate y cebolla picados, rajas de jalapeño, cátsup y mostaza.'
+        ]
+      },
+      {
+        id: 'r4',
+        name: 'Hamburguesas Dobles',
+        badge: 'Lunes Cena • 1,200 g Carne (5 Dobles)',
+        ingredients: ['1,200 g carne molida (10 bolitas 120 g)', '6 panes burger (1 paq de 300 g)', '250 g tocino dorado (10 tiras)', '20 reb queso amarillo económico (2 reb por carne)', '200 g jitomate + 100 g cebolla + jalapeños'],
+        steps: [
+          'Forma 10 bolitas de 120 g cada una; sazona por fuera con 1 cdita de sal, pimienta y ajo en polvo.',
+          'Aplasta las bolitas en sartén bien caliente con espátula (estilo smash) 2 minutos por lado.',
+          'Coloca 2 rebanadas de queso amarillo sobre cada carne, tapa 30 segundos para que derritan bien y arma 5 hamburguesas dobles (240 g carne c/u) con 2 tiras de tocino.'
+        ]
+      },
+      {
+        id: 'r5',
+        name: 'Pasta con Camarones',
+        badge: 'Miércoles Comida • 800 g Pasta + 500 g Camarón',
+        ingredients: ['800 g espagueti', '500 g camarón crudo limpio', '90 g mantequilla (1 barra)', '450 ml crema ácida', '2 cditas ajo en polvo + sal y pimienta'],
+        steps: [
+          'Hierve los 800 g de espagueti en 4 L de agua con 1.5 cdas de sal durante 9 minutos; reserva 150 ml del agua de cocción antes de colar.',
+          'Derrite 90 g de mantequilla con 2 cditas de ajo en polvo en sartén amplio, saltea los 500 g de camarón 2–3 minutos y retíralos.',
+          'Vierte los 450 ml de crema ácida y los 150 ml de agua de pasta en el sartén, sazona, incorpora el espagueti y corona con los camarones.'
+        ]
+      },
+      {
+        id: 'r6',
+        name: 'Tacos Gobernador',
+        badge: 'Miércoles Cena • 500 g Camarón (15 Tacos)',
+        ingredients: ['500 g camarón crudo picado', '15 tortillas de harina', '300 g queso manchego rallado', '150 g jitomate + 100 g cebolla picados', '45 g mantequilla (1/2 barra)'],
+        steps: [
+          'Pica los 500 g de camarón en trozos de 1.5 cm y sofríelos en 45 g de mantequilla con 100 g de cebolla y 150 g de jitomate picados por 4–5 minutos.',
+          'Calienta las 15 tortillas de harina en el comal, reparte 20 g de queso manchego y 35 g de guiso de camarón en cada una.',
+          'Dóblalas por la mitad y dóralas 2 minutos por lado hasta que el queso manchego quede fundido y la tortilla doradita.'
+        ]
+      }
+    ];
+
+    const HOUSE_RULES = [
+      { id: 'rule1', text: 'Cero vidrio en alberca y áreas comunes (usar siempre vasos de plástico de 16 oz).' },
+      { id: 'rule2', text: 'Música apagada a las 10:00 p.m. en punto (reglamento estricto VidaMar).' },
+      { id: 'rule3', text: 'No colgar toallas ni trajes de baño en el barandal del balcón.' },
+      { id: 'rule4', text: 'Sacar basura orgánica de camarón el mismo día para evitar olores.' },
+      { id: 'rule5', text: 'Jueves 10: Contar toallas beige rotuladas, controles de TV y apagar jacuzzi antes de salir.' }
+    ];
+
+    // ==================== STATE ====================
+    let checkedItems = JSON.parse(localStorage.getItem('vidamar_checked_2026') || '{}');
+    let checkedRules = JSON.parse(localStorage.getItem('vidamar_rules_2026') || '{}');
+    let currentStage = 'all';
+    let currentDay = 'dom';
+    let compactMode = false;
+    let drinkCount = 5;
+    let timerInterval = null;
+    let timerSecondsLeft = 0;
+    let timerPaused = false;
+
+    const RECIPE_TIMERS = {
+      'Aguachile Verde': { label: 'Curtir Camarón en Refri', mins: 15 },
+      'Hot Dogs con Tocino': { label: 'Dorar Salchicha + Tocino', mins: 6 },
+      'Hamburguesas Dobles': { label: 'Sellar Smash Burger (2m/lado)', mins: 4 },
+      'Pasta con Camarones': { label: 'Cocer Espagueti Al Dente', mins: 9 },
+      'Tacos Gobernador': { label: 'Gratinar en Comal', mins: 4 }
+    };
+
+    // ==================== RENDER FUNCTIONS ====================
+    function updateProgress() {
+      const total = SHOPPING_ITEMS.length;
+      const done = SHOPPING_ITEMS.filter(i => checkedItems[i.id]).length;
+      const pending = total - done;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('kpiPercent').textContent = pct + '%';
+      document.getElementById('kpiFraction').textContent = `${done}/${total}`;
+      document.getElementById('count-all').textContent = total;
+      document.getElementById('count-pending').textContent = pending;
+
+      const stageIds = { hielera: 'kpiHielera', secos: 'kpiSecos', acapulco: 'kpiAllá' };
+      Object.entries(stageIds).forEach(([st, elId]) => {
+        const list = SHOPPING_ITEMS.filter(i => i.stage === st);
+        const stDone = list.filter(i => checkedItems[i.id]).length;
+        const el = document.getElementById(elId);
+        if (el) el.textContent = `${stDone}/${list.length}`;
+      });
+    }
+
+    function toggleCompactMode() {
+      compactMode = !compactMode;
+      const btn = document.getElementById('compactModeBtn');
+      const txt = document.getElementById('compactModeText');
+      if (compactMode) {
+        btn.className = 'h-9 px-3 rounded-full text-[11px] font-extrabold bg-turquoise text-abyss active:scale-95 transition flex items-center gap-1';
+        txt.textContent = 'Detalle';
+        showToast('Modo Pasillo: vista ultra rápida', false);
+      } else {
+        btn.className = 'h-9 px-3 rounded-full text-[11px] font-bold bg-lagoon text-aquaBright border border-turquoise/25 active:scale-95 transition flex items-center gap-1';
+        txt.textContent = 'Pasillo';
+      }
+      renderShopping();
+    }
+
+    function handleSearchInput() {
+      const val = document.getElementById('searchInput').value;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', val.length === 0);
+      renderShopping();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      handleSearchInput();
+    }
+
+    function changeDrinkCount(delta) {
+      drinkCount = Math.max(1, Math.min(25, drinkCount + delta));
+      renderDrinkCalc();
+    }
+
+    function renderDrinkCalc() {
+      const disp = document.getElementById('drinkCountDisplay');
+      const res = document.getElementById('drinkCalcResult');
+      if (!disp || !res) return;
+      disp.textContent = `${drinkCount} ${drinkCount === 1 ? 'vaso' : 'vasos'}`;
+      const limones = Math.ceil(drinkCount * 1.5);
+      const cdasMezcla = drinkCount * 2.5;
+      const clamatoMl = drinkCount * 120;
+      res.innerHTML = `
+        <div class="bg-abyss/80 border border-turquoise/20 rounded-xl p-2">
+          <div class="text-xs font-extrabold text-aquaBright">${limones}</div>
+          <div class="text-[9px] text-teal-200/70">Limones</div>
+        </div>
+        <div class="bg-abyss/80 border border-turquoise/20 rounded-xl p-2">
+          <div class="text-xs font-extrabold text-white">${cdasMezcla} cda</div>
+          <div class="text-[9px] text-teal-200/70">Mezcla</div>
+        </div>
+        <div class="bg-abyss/80 border border-turquoise/20 rounded-xl p-2">
+          <div class="text-xs font-extrabold text-coral">${clamatoMl}ml</div>
+          <div class="text-[9px] text-teal-200/70">Clamato</div>
+        </div>
+        <div class="bg-abyss/80 border border-turquoise/20 rounded-xl p-2">
+          <div class="text-xs font-extrabold text-sand">${drinkCount} latas</div>
+          <div class="text-[9px] text-teal-200/70">Chela</div>
+        </div>
+      `;
+    }
+
+    function startRecipeTimer(label, mins) {
+      clearInterval(timerInterval);
+      timerSecondsLeft = mins * 60;
+      timerPaused = false;
+      document.getElementById('activeTimerBanner').classList.remove('hidden');
+      document.getElementById('timerLabel').textContent = label;
+      document.getElementById('timerPauseBtn').textContent = 'Pausar';
+      updateTimerDisplay();
+      if (navigator.vibrate) navigator.vibrate(25);
+      timerInterval = setInterval(() => {
+        if (!timerPaused) {
+          timerSecondsLeft--;
+          updateTimerDisplay();
+          if (timerSecondsLeft <= 0) {
+            clearInterval(timerInterval);
+            if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 400]);
+            showToast(`⏰ ¡Listo: ${label}!`);
+            document.getElementById('timerClock').textContent = '¡LISTO!';
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(Math.max(0, timerSecondsLeft) / 60)).padStart(2, '0');
+      const s = String(Math.max(0, timerSecondsLeft) % 60).padStart(2, '0');
+      document.getElementById('timerClock').textContent = `${m}:${s}`;
+    }
+
+    function togglePauseTimer() {
+      timerPaused = !timerPaused;
+      document.getElementById('timerPauseBtn').textContent = timerPaused ? 'Reanudar' : 'Pausar';
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      document.getElementById('activeTimerBanner').classList.add('hidden');
+    }
+
+    function attachSwipeHandlers() {
+      document.querySelectorAll('.item-card').forEach(card => {
+        let startX = 0;
+        let currentX = 0;
+        card.addEventListener('touchstart', e => {
+          startX = e.touches[0].clientX;
+          card.style.transition = 'none';
+        }, { passive: true });
+        card.addEventListener('touchmove', e => {
+          currentX = e.touches[0].clientX - startX;
+          if (currentX > 0 && currentX < 105) {
+            card.style.transform = `translateX(${currentX}px)`;
+          }
+        }, { passive: true });
+        card.addEventListener('touchend', () => {
+          card.style.transition = 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)';
+          if (currentX > 60) {
+            const id = card.getAttribute('data-id');
+            card.style.transform = 'translateX(0px)';
+            if (id) toggleItem(id);
+          } else {
+            card.style.transform = 'translateX(0px)';
+          }
+          currentX = 0;
+        });
+      });
+    }
+
+    function showToast(message, isSuccess = true) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast-enter px-4 py-2 rounded-full text-xs font-extrabold shadow-2xl border backdrop-blur-xl flex items-center gap-2 ${
+        isSuccess
+          ? 'bg-lagoon/95 text-aquaBright border-turquoise/50 turq-glow'
+          : 'bg-lagoon/95 text-teal-100 border-turquoise/25'
+      }`;
+      toast.innerHTML = `<span>${isSuccess ? '🌊' : '📋'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        toast.style.transition = 'all 0.22s ease';
+        setTimeout(() => toast.remove(), 240);
+      }, 2200);
+    }
+
+    function filterByRecipeTag(event, recipeName) {
+      event.stopPropagation();
+      const input = document.getElementById('searchInput');
+      if (input.value.toLowerCase() === recipeName.toLowerCase()) {
+        input.value = '';
+        showToast('Mostrando todos los artículos', false);
+      } else {
+        input.value = recipeName;
+        setStageFilter('all');
+        showToast(`Insumos de: ${recipeName}`, false);
+      }
+      handleSearchInput();
+    }
+
+    function sharePendingWhatsApp() {
+      const pending = SHOPPING_ITEMS.filter(i => !checkedItems[i.id]);
+      if (pending.length === 0) {
+        showToast('¡Ya compraron todo el súper!');
+        return;
+      }
+      const stages = {
+        hielera: '❄️ HIELERA CDMX',
+        secos: '🚗 CAJUELA CDMX',
+        acapulco: '🌴 PARADA 3 MIN ACAPULCO'
+      };
+      let text = `*🛒 Faltantes Súper Acapulco (${pending.length}):*\n\n`;
+      ['hielera', 'secos', 'acapulco'].forEach(st => {
+        const list = pending.filter(i => i.stage === st);
+        if (list.length > 0) {
+          text += `*${stages[st]}*\n` + list.map(i => `▫️ ${i.name}`).join('\n') + '\n\n';
+        }
+      });
+      window.open(`https://wa.me/?text=${encodeURIComponent(text.trim())}`, '_blank');
+    }
+
+    function toggleItem(id) {
+      const wasChecked = !!checkedItems[id];
+      checkedItems[id] = !wasChecked;
+      localStorage.setItem('vidamar_checked_2026', JSON.stringify(checkedItems));
+
+      if (navigator.vibrate) {
+        navigator.vibrate(checkedItems[id] ? 16 : 8);
+      }
+
+      if (checkedItems[id]) {
+        const item = SHOPPING_ITEMS.find(i => i.id === id);
+        if (item && item.recipes) {
+          item.recipes.forEach(recName => {
+            const reqs = SHOPPING_ITEMS.filter(i => i.recipes.includes(recName));
+            if (reqs.length > 0 && reqs.every(i => checkedItems[i.id])) {
+              showToast(`¡Insumos listos para ${recName}!`);
+            }
+          });
+        }
+      }
+
+      renderShopping();
+      renderRecipes();
+      updateProgress();
+    }
+
+    function toggleRule(id) {
+      checkedRules[id] = !checkedRules[id];
+      localStorage.setItem('vidamar_rules_2026', JSON.stringify(checkedRules));
+      renderRules();
+    }
+
+    function resetAllChecks() {
+      if (confirm('¿Desmarcar todos los artículos de la lista del súper?')) {
+        checkedItems = {};
+        localStorage.setItem('vidamar_checked_2026', JSON.stringify(checkedItems));
+        renderShopping();
+        renderRecipes();
+        updateProgress();
+      }
+    }
+
+    function setStageFilter(stage) {
+      currentStage = stage;
+      const defaultClasses = {
+        all: 'stage-btn px-3 py-1.5 rounded-full text-xs font-bold bg-abyss text-teal-100 border border-turquoise/20 shrink-0 transition',
+        pending: 'stage-btn px-3 py-1.5 rounded-full text-xs font-bold bg-abyss text-teal-100 border border-turquoise/20 shrink-0 transition',
+        hielera: 'stage-btn px-3 py-1.5 rounded-full text-xs font-bold bg-abyss text-sky-300 border border-sky-400/20 shrink-0 transition',
+        secos: 'stage-btn px-3 py-1.5 rounded-full text-xs font-bold bg-abyss text-aquaBright border border-turquoise/20 shrink-0 transition',
+        acapulco: 'stage-btn px-3 py-1.5 rounded-full text-xs font-bold bg-abyss text-amber-300 border border-amber-400/20 shrink-0 transition'
+      };
+      Object.entries(defaultClasses).forEach(([key, cls]) => {
+        const el = document.getElementById('filter-' + key);
+        if (el) el.className = cls;
+      });
+      const active = document.getElementById('filter-' + stage);
+      if (active) {
+        active.className = 'stage-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-turquoise text-abyss shrink-0 transition';
+      }
+      renderShopping();
+    }
+
+    function renderShopping() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const container = document.getElementById('shoppingContainer');
+
+      const filtered = SHOPPING_ITEMS.filter(item => {
+        const matchesStage =
+          currentStage === 'all' ? true :
+          currentStage === 'pending' ? !checkedItems[item.id] :
+          item.stage === currentStage;
+
+        const matchesQuery = !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.note.toLowerCase().includes(query) ||
+          item.recipes.some(r => r.toLowerCase().includes(query));
+
+        return matchesStage && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 kpi-card rounded-2xl">
+            <p class="text-xs font-semibold text-teal-200/70">No hay artículos en este filtro.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const groups = {};
+      filtered.forEach(item => {
+        if (!groups[item.category]) groups[item.category] = [];
+        groups[item.category].push(item);
+      });
+
+      const stageBadgeMap = {
+        hielera: { text: '❄️ Hielera', cls: 'bg-sky-500/15 text-sky-300 border-sky-400/30', cardCls: 'stage-hielera' },
+        secos: { text: '🚗 Cajuela', cls: 'bg-turquoise/15 text-aquaBright border-turquoise/30', cardCls: 'stage-secos' },
+        acapulco: { text: '🌴 Allá 3m', cls: 'bg-amber-500/15 text-amber-300 border-amber-400/30', cardCls: 'stage-acapulco' }
+      };
+
+      let html = '';
+      for (const [cat, items] of Object.entries(groups)) {
+        const stInfo = stageBadgeMap[items[0].stage];
+        html += `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-teal-200/80">${cat}</h3>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${stInfo.cls}">${stInfo.text}</span>
+            </div>
+            <div class="space-y-2">
+        `;
+
+        items.forEach(item => {
+          const isChecked = !!checkedItems[item.id];
+          const recipeTags = item.recipes.map(r => `
+            <button type="button" onclick="filterByRecipeTag(event, '${r.replace(/'/g, "\\'")}')" class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-abyss/90 active:bg-turquoise active:text-abyss text-aquaBright border border-turquoise/25 transition">
+              🍴 ${r}
+            </button>
+          `).join('');
+
+          html += `
+            <div data-id="${item.id}" onclick="toggleItem('${item.id}')" class="item-card ${stInfo.cardCls} ${isChecked ? 'checked' : ''} cursor-pointer rounded-2xl ${compactMode ? 'p-2.5' : 'p-3.5'} flex items-start gap-3">
+              <div class="mt-0.5 w-5 h-5 rounded-md border ${isChecked ? 'bg-emeraldSoft border-emeraldSoft text-abyss' : 'border-turquoise/50 bg-abyss'} flex items-center justify-center shrink-0 transition">
+                ${isChecked ? '<svg class="w-3.5 h-3.5 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+              </div>
+              <div class="flex-1 min-w-0 ${compactMode ? '' : 'space-y-1.5'}">
+                <div class="item-title text-[13.5px] font-bold text-white leading-snug">${item.name}</div>
+                ${compactMode ? '' : `
+                  <p class="text-[11.5px] text-teal-100/70 leading-relaxed">${item.note}</p>
+                  <div class="flex flex-wrap gap-1.5 pt-0.5">
+                    ${recipeTags}
+                  </div>
+                `}
+              </div>
+            </div>
+          `;
+        });
+
+        html += `</div></div>`;
+      }
+
+      container.innerHTML = html;
+      attachSwipeHandlers();
+    }
+
+    function renderMenu() {
+      const pillsEl = document.getElementById('dayPills');
+      pillsEl.innerHTML = MENU_DAYS.map(d => `
+        <button onclick="selectDay('${d.id}')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold shrink-0 transition ${currentDay === d.id ? 'bg-turquoise text-abyss shadow-md shadow-turquoise/20' : 'bg-lagoon text-teal-100 border border-turquoise/20'}">
+          ${d.label}
+        </button>
+      `).join('');
+
+      const day = MENU_DAYS.find(d => d.id === currentDay);
+      const container = document.getElementById('menuContainer');
+
+      container.innerHTML = `
+        <div class="kpi-card border-turquoise/30 rounded-2xl p-3.5">
+          <h3 class="text-base font-extrabold text-aquaBright">${day.title}</h3>
+          <p class="text-xs text-teal-200/70 mt-0.5">${day.subtitle}</p>
+        </div>
+        <div class="space-y-2.5">
+          ${day.meals.map(m => `
+            <div class="item-card rounded-2xl p-3.5 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-turquoise">${m.time}</span>
+                ${m.recipeRef ? `<button onclick="jumpToRecipe('${m.recipeRef}')" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-abyss text-aquaBright border border-turquoise/30">Receta →</button>` : ''}
+              </div>
+              <h4 class="text-sm font-bold text-white">${m.name}</h4>
+              <p class="text-xs text-teal-100/75 leading-relaxed">${m.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderIndexMenu() {
+      const pillsEl = document.getElementById('indexDayPills');
+      const previewEl = document.getElementById('indexDayPreview');
+      if (!pillsEl || !previewEl) return;
+
+      pillsEl.innerHTML = MENU_DAYS.map(d => `
+        <button onclick="selectDay('${d.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0 transition ${currentDay === d.id ? 'bg-turquoise text-abyss' : 'bg-abyss text-teal-200 border border-turquoise/20'}">
+          ${d.label}
+        </button>
+      `).join('');
+
+      const day = MENU_DAYS.find(d => d.id === currentDay);
+      previewEl.innerHTML = `
+        <div class="text-xs font-extrabold text-aquaBright pb-1 border-b border-turquoise/15">
+          ${day.title}
+        </div>
+        <div class="space-y-1.5 pt-1">
+          ${day.meals.map(m => `
+            <div class="bg-abyss/80 border border-turquoise/15 rounded-xl p-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-turquoise">${m.time}</div>
+                <div class="text-xs font-bold text-white leading-snug mt-0.5">${m.name}</div>
+              </div>
+              ${m.recipeRef ? `<button onclick="jumpToRecipe('${m.recipeRef}')" class="shrink-0 w-7 h-7 rounded-lg bg-lagoon border border-turquoise/30 text-aquaBright flex items-center justify-center text-xs">🍤</button>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderFullMenuTable() {
+      const tbody = document.getElementById('fullMenuTableBody');
+      if (!tbody) return;
+
+      const rows = [
+        { dia: 'Dom 6', des: 'Tortas en carretera', com: 'Parada 3m + Check-in 3pm', alb: 'Cubanas/Clamatos + Doritos, Takis, Paketaxo Azul', cen: 'Sincronizadas + Camarón cocido con tostadas', pos: 'Palomitas + Helado' },
+        { dia: 'Lun 7', des: 'Huevos con jamón + cereal y fruta', com: 'Aguachile verde de camarón (2.5 kg)', alb: 'Cubanas + Cacahuates, pepino, jícama y Flamin\' Hot', cen: 'Hamburguesas dobles con queso amarillo', pos: 'Palomitas + Malteada / Helado con galletas' },
+        { dia: 'Mar 8', des: 'Hot cakes + huevos con jamón y fruta', com: 'Hot dogs gigantes con tocino (Ronda 1)', alb: 'Totopos con guacamole + Paketaxo Azul y Takis', cen: 'Más hot dogs con tocino (Ronda 2)', pos: 'Palomitas + Helado con fruta picada' },
+        { dia: 'Mié 9', des: 'Huevos con salchicha/jamón + cereal', com: 'Pasta cremosa al ajo con camarones (500 g)', alb: 'Últimas cubanas + gomitas y botanas', cen: 'Tacos gobernador / quesadillas de camarón', pos: 'Palomitas + Última ronda helado' },
+        { dia: 'Jue 10', des: 'Huevos rápidos + cereal, fruta y café', com: 'Regreso en carretera a CDMX', alb: '—', cen: '—', pos: '—' }
+      ];
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td class="p-3 font-extrabold text-turquoise whitespace-nowrap">${r.dia}</td>
+          <td class="p-3">${r.des}</td>
+          <td class="p-3 font-bold text-white">${r.com}</td>
+          <td class="p-3">${r.alb}</td>
+          <td class="p-3 font-bold text-white">${r.cen}</td>
+          <td class="p-3 text-sand">${r.pos}</td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleIndexMenuDrawer() {
+      const body = document.getElementById('indexMenuDrawerBody');
+      const chevron = document.getElementById('indexMenuChevron');
+      if (!body || !chevron) return;
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+      chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function selectDay(dayId) {
+      currentDay = dayId;
+      renderIndexMenu();
+      renderMenu();
+    }
+
+    function renderRecipes() {
+      const container = document.getElementById('recipesContainer');
+
+      container.innerHTML = RECIPES.map(rec => {
+        const matchingItems = SHOPPING_ITEMS.filter(i => i.recipes.includes(rec.name));
+        const readyCount = matchingItems.filter(i => checkedItems[i.id]).length;
+        const totalCount = matchingItems.length;
+        const isReady = totalCount > 0 && readyCount === totalCount;
+        const timerCfg = RECIPE_TIMERS[rec.name];
+        const safeId = 'recipe-' + rec.name.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]+/g, '-');
+
+        return `
+          <div id="${safeId}" class="kpi-card ${isReady ? 'border-emeraldSoft/50 turq-glow' : ''} rounded-2xl p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-turquoise">${rec.badge}</span>
+                <h3 class="text-base font-extrabold text-white mt-0.5">${rec.name}</h3>
+              </div>
+              <div class="flex flex-col items-end gap-1.5 shrink-0">
+                <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full ${isReady ? 'bg-emeraldSoft/20 text-emeraldSoft border border-emeraldSoft/35' : 'bg-abyss text-teal-200 border border-turquoise/25'}">
+                  ${isReady ? '✅ Listo' : `🛒 ${readyCount}/${totalCount}`}
+                </span>
+                ${timerCfg ? `<button onclick="startRecipeTimer('${timerCfg.label}', ${timerCfg.mins})" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-turquoise/15 text-aquaBright border border-turquoise/35 active:scale-95 transition">⏱️ ${timerCfg.mins}m</button>` : ''}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${rec.ingredients.map(ing => `
+                <span class="text-[11px] px-2 py-0.5 rounded-lg bg-abyss border border-turquoise/15 text-teal-100">${ing}</span>
+              `).join('')}
+            </div>
+
+            <ol class="space-y-2 pt-2 border-t border-turquoise/15">
+              ${rec.steps.map((step, idx) => `
+                <li class="text-xs text-teal-50/90 leading-relaxed flex gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-turquoise/20 text-aquaBright font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                  <span>${step}</span>
+                </li>
+              `).join('')}
+            </ol>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRules() {
+      const container = document.getElementById('rulesContainer');
+      container.innerHTML = HOUSE_RULES.map(r => {
+        const isChecked = !!checkedRules[r.id];
+        return `
+          <div onclick="toggleRule('${r.id}')" class="item-card ${isChecked ? 'checked' : ''} cursor-pointer rounded-xl p-3 flex items-start gap-3">
+            <div class="mt-0.5 w-5 h-5 rounded-md border ${isChecked ? 'bg-emeraldSoft border-emeraldSoft text-abyss' : 'border-turquoise/50 bg-abyss'} flex items-center justify-center shrink-0">
+              ${isChecked ? '<svg class="w-3.5 h-3.5 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+            </div>
+            <span class="item-title text-xs text-teal-50 leading-relaxed">${r.text}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tab) {
+      ['compras', 'menu', 'recetas', 'reglas'].forEach(t => {
+        document.getElementById('view-' + t).classList.add('hidden');
+        const btn = document.getElementById('nav-' + t);
+        btn.className = 'nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold text-teal-100/80 hover:text-white transition';
+      });
+      document.getElementById('view-' + tab).classList.remove('hidden');
+      document.getElementById('nav-' + tab).className = 'nav-btn flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold bg-turquoise text-abyss transition';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToRecipe(recipeName) {
+      switchTab('recetas');
+      setTimeout(() => {
+        const cleanId = 'recipe-' + recipeName.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]+/g, '-');
+        const el = document.getElementById(cleanId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 120);
+    }
+
+    // ==================== INIT ====================
+    updateProgress();
+    renderIndexMenu();
+    renderFullMenuTable();
+    renderShopping();
+    renderMenu();
+    renderDrinkCalc();
+    renderRecipes();
+    renderRules();
+  </script>
+</body>
+</html>
